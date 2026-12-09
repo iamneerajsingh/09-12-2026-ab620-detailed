@@ -34,6 +34,7 @@
 | Release manager | System Customizer | Deployment pipeline administrator | Deployment pipeline administrator |
 | Platform admin | System Administrator | System Administrator | System Administrator (break-glass, PIM) |
 | End user | – | – | Access via published channel only |
+<img width="2483" height="1153" alt="image" src="https://github.com/user-attachments/assets/c566dc89-4d6f-41c9-95b0-d3505c64c0ae" />
 
 4. In **Section C – Separation of duties**, write one sentence answering: *"Who can change an agent in PROD, and how?"* (Expected answer: nobody edits PROD directly; changes flow DEV → UAT → PROD through an approved pipeline run.)
 
