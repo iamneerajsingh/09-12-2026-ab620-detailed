@@ -24,7 +24,8 @@
 | ABSLI-PROD | Production | Live agents | Yes | Nobody – deploy only via pipeline | Real |
 | ABSLI-PIPELINES-HOST | Production | Hosts Power Platform Pipelines and deployment history | Yes | Release managers only | Metadata only |
 | Default | Default | Personal productivity only | Yes (with strict DLP) | Everyone | Not for business agents |
-![Uploading image.png…]()
+<img width="1172" height="428" alt="image" src="https://github.com/user-attachments/assets/9bbbe524-cf69-4316-9f13-0e568c95fc19" />
+
 
 3. In **Section B – Access and roles**, map each ABSLI role to environment security roles. Use this starter:
 
@@ -36,6 +37,7 @@
 | Platform admin | System Administrator | System Administrator | System Administrator (break-glass, PIM) |
 | End user | – | – | Access via published channel only |
 <img width="2483" height="1153" alt="image" src="https://github.com/user-attachments/assets/c566dc89-4d6f-41c9-95b0-d3505c64c0ae" />
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/0bb83b54-2e1f-4a0a-88f7-f9bcb90cf677" />
 
 4. In **Section C – Separation of duties**, write one sentence answering: *"Who can change an agent in PROD, and how?"* (Expected answer: nobody edits PROD directly; changes flow DEV → UAT → PROD through an approved pipeline run.)
 
