@@ -42,8 +42,8 @@
 9. Note the **logical name** of the Policy Number column: open the table > **Columns** > `Policy Number` > **Advanced options** > **Logical name** (for example `absxx_policynumber`). Write it down.
 
 ✅ **Checkpoint:** both tables exist inside your solution and show data.
-<img width="2413" height="1018" alt="image" src="https://github.com/user-attachments/assets/1eb8a708-7c2a-433e-91ac-e136075d1e20" />
 
+<img width="2422" height="1099" alt="image" src="https://github.com/user-attachments/assets/f41ebfc1-30b2-406c-b30d-7e82fd89121e" />
 
 ## Exercise 2 – Add a Dataverse connector tool (20 min)
 1. In Copilot Studio open `ABSLI Policy Servicing Agent XX` > **Build** tab > **Tools** > **Add a tool**.
