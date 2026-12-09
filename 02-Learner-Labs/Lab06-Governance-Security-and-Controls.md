@@ -56,6 +56,12 @@ Open `ABSLI Customer Care Hub XX` > **Settings**.
 6. **Create policy**.
 7. **Validate:** in `ABSLI-SBX-XX`, create a quick test agent, add a **public website** as knowledge and try to publish. Expect a **DLP violation** message. Screenshot it as evidence.
 
+<img width="1937" height="1076" alt="image" src="https://github.com/user-attachments/assets/e0bc167e-2b53-4872-9a6d-99b92b375443" />
+<img width="2362" height="1044" alt="image" src="https://github.com/user-attachments/assets/3fec326b-cd8b-4759-9817-9333ea86055e" />
+<img width="2497" height="1123" alt="image" src="https://github.com/user-attachments/assets/1d782fe8-3044-44da-8b2f-efbc16048bad" />
+<img width="2437" height="1009" alt="image" src="https://github.com/user-attachments/assets/7ff10b03-ddd1-4fd8-bfa8-6e8efd80c722" />
+<img width="2283" height="1167" alt="image" src="https://github.com/user-attachments/assets/a004a1c5-ed11-450d-98b2-b2c94d543397" />
+
 **Path B –** watch the trainer complete steps 1–7 and capture the DLP error screenshot from the shared screen.
 
 ## Exercise 3 – Sharing and maker governance (All, 10 min)
