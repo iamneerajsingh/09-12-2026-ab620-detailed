@@ -1,0 +1,15 @@
+{
+  "EnvironmentVariables": [],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "absxx_sharedcommondataserviceforapps_xxxxx",
+      "ConnectionId": "<UAT Dataverse connection id - created by the UAT service account>",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+    },
+    {
+      "LogicalName": "absxx_sharedoffice365_xxxxx",
+      "ConnectionId": "<UAT Office 365 Outlook connection id - created by the UAT service account>",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+    }
+  ]
+}

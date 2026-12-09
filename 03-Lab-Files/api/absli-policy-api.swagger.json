@@ -1,0 +1,84 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "ABSLI Policy Status API (Training Mock)",
+    "description": "Fictional training API that returns policy status and premium due information. Backed by an Azure API Management mock.",
+    "version": "1.0"
+  },
+  "host": "REPLACE-WITH-APIM-NAME.azure-api.net",
+  "basePath": "/absli-policy",
+  "schemes": ["https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "apiKey": { "type": "apiKey", "name": "Ocp-Apim-Subscription-Key", "in": "header" }
+  },
+  "security": [ { "apiKey": [] } ],
+  "paths": {
+    "/policies/{policyNumber}/status": {
+      "get": {
+        "operationId": "GetPolicyStatus",
+        "summary": "Get policy status",
+        "description": "Returns the current status, premium due date and amount for a policy number.",
+        "parameters": [
+          { "name": "policyNumber", "in": "path", "required": true, "type": "string", "description": "ABSLI policy number, for example ABS1000101", "x-ms-summary": "Policy number" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Policy found",
+            "schema": { "$ref": "#/definitions/PolicyStatus" },
+            "examples": { "application/json": { "policyNumber": "ABS1000102", "status": "Grace Period", "premiumDue": 5200, "dueDate": "2026-11-28", "graceEndsOn": "2026-12-13", "autoDebitActive": false } }
+          },
+          "404": { "description": "Policy not found" }
+        }
+      }
+    },
+    "/servicerequests": {
+      "post": {
+        "operationId": "CreateServiceRequest",
+        "summary": "Create a service request",
+        "description": "Logs a policy servicing request and returns a service request number. Asynchronous: back-office processing happens later.",
+        "parameters": [
+          { "name": "body", "in": "body", "required": true, "schema": { "$ref": "#/definitions/ServiceRequestInput" } }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted for asynchronous processing",
+            "schema": { "$ref": "#/definitions/ServiceRequestAccepted" },
+            "examples": { "application/json": { "serviceRequestNumber": "SR-2026-004512", "status": "Accepted", "expectedTatDays": 3 } }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "PolicyStatus": {
+      "type": "object",
+      "properties": {
+        "policyNumber": { "type": "string" },
+        "status": { "type": "string" },
+        "premiumDue": { "type": "number" },
+        "dueDate": { "type": "string" },
+        "graceEndsOn": { "type": "string" },
+        "autoDebitActive": { "type": "boolean" }
+      }
+    },
+    "ServiceRequestInput": {
+      "type": "object",
+      "required": ["policyNumber", "requestType"],
+      "properties": {
+        "policyNumber": { "type": "string", "x-ms-summary": "Policy number" },
+        "requestType": { "type": "string", "x-ms-summary": "Request type", "enum": ["ContactChange", "AddressChange", "NomineeChange", "PremiumModeChange", "DuplicatePolicy"] },
+        "notes": { "type": "string", "x-ms-summary": "Notes" }
+      }
+    },
+    "ServiceRequestAccepted": {
+      "type": "object",
+      "properties": {
+        "serviceRequestNumber": { "type": "string" },
+        "status": { "type": "string" },
+        "expectedTatDays": { "type": "integer" }
+      }
+    }
+  }
+}

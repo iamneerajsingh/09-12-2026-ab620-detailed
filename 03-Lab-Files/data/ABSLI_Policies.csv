@@ -1,0 +1,9 @@
+Policy Number,Customer Name,Plan Name,Policy Status,Premium Amount,Premium Frequency,Next Due Date,Sum Assured,Policy Start Date,Registered Email,Mobile Last4,Branch
+ABS1000101,Aarav Sharma,Training Term Shield,In Force,24000,Annual,2027-03-15,10000000,2021-03-15,aarav.sharma@example.com,4521,Mumbai
+ABS1000102,Diya Patel,Training Savings Plus,Grace Period,5200,Monthly,2026-11-28,1500000,2023-11-28,diya.patel@example.com,7783,Ahmedabad
+ABS1000103,Rohan Iyer,Training Child Future,Lapsed,36000,Annual,2026-06-01,2500000,2019-06-01,rohan.iyer@example.com,1209,Chennai
+ABS1000104,Meera Nair,Training Term Shield,In Force,18000,Half-Yearly,2027-01-10,7500000,2024-07-10,meera.nair@example.com,6650,Kochi
+ABS1000105,Kabir Singh,Training Wealth ULIP,Paid-Up,0,Annual,,800000,2015-09-20,kabir.singh@example.com,3302,Delhi
+ABS1000106,Ananya Gupta,Training Retirement Income,In Force,60000,Annual,2027-08-05,3000000,2020-08-05,ananya.gupta@example.com,9184,Gurugram
+ABS1000107,Vikram Rao,Training Term Shield,In Force,12500,Annual,2027-02-18,5000000,2025-02-18,vikram.rao@example.com,2047,Hyderabad
+ABS1000108,Sneha Kulkarni,Training Savings Plus,Surrendered,0,Monthly,,1200000,2018-04-12,sneha.kulkarni@example.com,5530,Pune

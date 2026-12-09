@@ -1,0 +1,83 @@
+# GitHub Actions workflow: export ABSLI solution from DEV, store in Git, build managed, deploy to UAT with approval gate.
+# Place in .github/workflows/absli-alm.yml in your repository.
+# Required repository secrets: PP_APP_ID, PP_CLIENT_SECRET, PP_TENANT_ID
+# Required repository variables: DEV_URL, UAT_URL, SOLUTION_NAME
+# Create a GitHub Environment named "UAT" with Required reviewers = the ABSLI release approvers (this is the approval gate).
+name: absli-alm
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export-from-dev:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+      - name: Export unmanaged solution
+        uses: microsoft/powerplatform-actions/export-solution@v1
+        with:
+          environment-url: ${{ vars.DEV_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-name: ${{ vars.SOLUTION_NAME }}
+          solution-output-file: out/${{ vars.SOLUTION_NAME }}.zip
+      - name: Unpack to source folder
+        uses: microsoft/powerplatform-actions/unpack-solution@v1
+        with:
+          solution-file: out/${{ vars.SOLUTION_NAME }}.zip
+          solution-folder: src/${{ vars.SOLUTION_NAME }}
+          solution-type: Unmanaged
+          overwrite-files: true
+      - name: Commit source
+        run: |
+          git config user.name "absli-alm-bot"
+          git config user.email "absli-alm-bot@users.noreply.github.com"
+          git add src
+          git commit -m "Export ${{ vars.SOLUTION_NAME }} from DEV" || echo "No changes"
+          git push
+
+  build-managed:
+    needs: export-from-dev
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+      - name: Pack managed solution
+        uses: microsoft/powerplatform-actions/pack-solution@v1
+        with:
+          solution-folder: src/${{ vars.SOLUTION_NAME }}
+          solution-file: out/${{ vars.SOLUTION_NAME }}_managed.zip
+          solution-type: Managed
+      - uses: actions/upload-artifact@v4
+        with:
+          name: managed-solution
+          path: out/${{ vars.SOLUTION_NAME }}_managed.zip
+
+  deploy-to-uat:
+    needs: build-managed
+    runs-on: windows-latest
+    environment: UAT          # approval gate: required reviewers configured on this GitHub Environment
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: managed-solution
+          path: out
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+      - name: Import managed solution to UAT
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ vars.UAT_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-file: out/${{ vars.SOLUTION_NAME }}_managed.zip
+          force-overwrite: false
+          publish-changes: true
+          use-deployment-settings-file: false

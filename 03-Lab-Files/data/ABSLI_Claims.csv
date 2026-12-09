@@ -1,0 +1,4 @@
+Claim Reference,Policy Number,Claimant Name,Relationship,Claim Type,Date of Event,Claim Status,Supervisor Review,Contact Email
+CLM-20261101-0001,ABS1000104,Meera Nair,Self,Hospital Cash,2026-10-28,Documents Pending,No,meera.nair@example.com
+CLM-20261115-0002,ABS1000107,Lakshmi Rao,Spouse,Death,2026-11-12,Under Assessment,Yes,lakshmi.rao@example.com
+CLM-20261120-0003,ABS1000101,Aarav Sharma,Self,Critical Illness,2026-11-02,Registered,No,aarav.sharma@example.com
