@@ -24,6 +24,7 @@
 | ABSLI-PROD | Production | Live agents | Yes | Nobody – deploy only via pipeline | Real |
 | ABSLI-PIPELINES-HOST | Production | Hosts Power Platform Pipelines and deployment history | Yes | Release managers only | Metadata only |
 | Default | Default | Personal productivity only | Yes (with strict DLP) | Everyone | Not for business agents |
+![Uploading image.png…]()
 
 3. In **Section B – Access and roles**, map each ABSLI role to environment security roles. Use this starter:
 
