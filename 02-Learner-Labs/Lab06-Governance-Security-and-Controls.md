@@ -56,6 +56,7 @@ Open `ABSLI Customer Care Hub XX` > **Settings**.
 6. **Create policy**.
 7. **Validate:** in `ABSLI-SBX-XX`, create a quick test agent, add a **public website** as knowledge and try to publish. Expect a **DLP violation** message. Screenshot it as evidence.
 
+2nd example-Disable No auth Policy!
 <img width="1937" height="1076" alt="image" src="https://github.com/user-attachments/assets/e0bc167e-2b53-4872-9a6d-99b92b375443" />
 <img width="2362" height="1044" alt="image" src="https://github.com/user-attachments/assets/3fec326b-cd8b-4759-9817-9333ea86055e" />
 <img width="2497" height="1123" alt="image" src="https://github.com/user-attachments/assets/1d782fe8-3044-44da-8b2f-efbc16048bad" />
